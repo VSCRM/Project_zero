@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ADT/ADT.vcxproj" Id="83c837b0-f7fc-44f4-9782-70c42c6ace33" />
+  <Project Path="Allocator/Allocator.vcxproj" Id="f19319e4-9779-49eb-a9a5-f51086bc7561" />
+  <Project Path="My_algorithms/My_algorithms.vcxproj" Id="c3c6600a-61c3-484e-94e1-4cbaf4e48e1a" />
+  <Project Path="Smart_ptr/Smart_ptr.vcxproj" Id="7e33e9fd-5c73-40c2-9d39-33a596f5e907" />
+  <Project Path="Testing/Testing.vcxproj" Id="ad34c32b-e06e-459c-be7d-45731eeb747a" />
+</Solution>
