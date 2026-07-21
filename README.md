@@ -51,16 +51,18 @@ See [TESTS_README.md](./TESTS_README.md) for build instructions, detailed covera
 > Pre-built **x64 Release** binaries. No compilation needed — just download and run.
 > All files are attached to the [**Latest Release →**](https://github.com/VSCRM/Project_zero/releases/latest)
 
-| File                | Download                                                                                       | Description                                            |
-| ------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `ADT.lib`           | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/ADT.lib)           | Static library for abstract data types                 |
-| `Allocator.lib`     | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Allocator.lib)     | Static library for custom allocators                   |
-| `My_algorithms.lib` | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/My_algorithms.lib) | Static library for algorithms                          |
-| `Smart_ptr.dll`     | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Smart_ptr.dll)     | Dynamic library for smart pointers                     |
-| `Smart_ptr.lib`     | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Smart_ptr.lib)     | Import library for linking against `Smart_ptr.dll`     |
-| `Testing.exe`       | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Testing.exe)       | Main test runner — run from a terminal or double-click |
+| File                | Download                                                                                       | Description                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ADT.lib`           | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/ADT.lib)           | Static library for abstract data types                                                                           |
+| `Allocator.lib`     | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Allocator.lib)     | Static library for custom allocators                                                                             |
+| `My_algorithms.lib` | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/My_algorithms.lib) | Static library for algorithms                                                                                    |
+| `Smart_ptr.dll`     | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Smart_ptr.dll)     | Dynamic library for smart pointers                                                                               |
+| `Smart_ptr.lib`     | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Smart_ptr.lib)     | Import library for linking against `Smart_ptr.dll`                                                               |
+| `Testing.exe`       | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Testing.exe)       | Main test runner — run from a terminal or double-click                                                           |
+| `Tests.exe`         | [⬇ Download](https://github.com/VSCRM/Project_zero/releases/latest/download/Tests.exe)         | GoogleTest unit test suite (260 tests) — run from a terminal (Ctrl+F5-style, don't just double-click, see below) |
 
-> **Note:** `Smart_ptr.dll` must be placed in the same directory as any executable that uses it (including `Testing.exe`).
+> **Note:** `Smart_ptr.dll` must be placed in the same directory as any executable that uses it (including `Testing.exe` and `Tests.exe`).
+> **Note:** `Tests.exe` is a console app — double-clicking it in Explorer will flash and close immediately once the tests finish. Run it from an already-open terminal (`cmd`/PowerShell) to see the results.
 
 ---
 
