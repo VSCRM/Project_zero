@@ -16,6 +16,33 @@ The solution is a single Visual Studio `.slnx` workspace (`Project_zero.slnx`) c
 | My_algorithms | Sorting and searching algorithms with async/multi-threading support                  | [My_algorithms/My_algorithms_README.md](./My_algorithms/My_algorithms_README.md) |
 | Smart_ptr     | Custom smart pointers built as a DLL — Auto, Unique, Shared, Weak                    | [Smart_ptr/Smart_ptr_README.md](./Smart_ptr/Smart_ptr_README.md)                 |
 | Testing       | Console test runner that exercises all of the above                                  | [Testing/Testing_README.md](./Testing/Testing_README.md)                         |
+| Tests         | GoogleTest unit test suite (260 tests) covering every sub-project above              | [TESTS_README.md](./TESTS_README.md)                                             |
+
+---
+
+## Unit Tests
+
+The project has a dedicated **GoogleTest** suite of **260 unit tests**, all passing, covering every sub-project:
+
+| Test file                   | Module        | Covers                                                                                         | Tests |
+| --------------------------- | ------------- | ---------------------------------------------------------------------------------------------- | ----- |
+| `allocator_test.cpp`        | Allocator     | Pool, Monotonic, Stack, Segregated, Debug allocators                                           | 31    |
+| `smart_ptr_test.cpp`        | Smart_ptr     | Unique_ptr, Shared_ptr, Weak_ptr, make_unique/make_shared                                      | 38    |
+| `algorithms_test.cpp`       | My_algorithms | Linear/Binary search, Selection/Bubble/Insertion/Quick sort                                    | 35    |
+| `adt_sequence_test.cpp`     | ADT           | Forward_list, List, Deque, Vector(+bool), Stack, Queue                                         | 58    |
+| `adt_tree_map_set_test.cpp` | ADT           | Binary_tree, Map, Multimap, Set, Multiset                                                      | 44    |
+| `adt_hash_test.cpp`         | ADT           | Hash_table, Unordered_map/multimap/set/multiset                                                | 29    |
+| `adt_concurrent_test.cpp`   | ADT           | Thread_safe, Concurrent_hash_table, Concurrent_unordered_map/set (+ multi-thread stress tests) | 25    |
+
+**Total: 260/260 passing** — verified on both g++ 13 (Linux, C++20) and MSVC (Windows, C++20).
+The concurrent tests were additionally verified under **ThreadSanitizer** with no data races detected.
+
+While writing the tests, two real bugs were found and fixed in the library code itself (not in the tests):
+
+- **`Map::merge()` / `Set::merge()`** in `ADT.h` silently dropped elements with duplicate keys instead of leaving them in the source container, as `std::map::merge`/`std::set::merge` do.
+- **Cross-instantiation private member access** in `Allocator.h`'s `operator==` for `Pool_allocator`, `Monotonic_allocator`, `Stack_allocator`, `Segregated_allocator`, and `Debug_allocator` — GCC accepted it leniently, but MSVC correctly rejected it (`C2248`). Fixed by routing comparisons through the existing public accessors instead of touching private fields directly.
+
+See [TESTS_README.md](./TESTS_README.md) for build instructions, detailed coverage notes, and the bugfix diffs.
 
 ---
 
@@ -42,6 +69,7 @@ The solution is a single Visual Studio `.slnx` workspace (`Project_zero.slnx`) c
 - **Windows** (MSVC / Visual Studio 2026 recommended)
 - **C++20** or later (`/std:c++20`)
 - **x64** platform target
+- _(optional, for running the `Tests` project)_ [vcpkg](https://github.com/microsoft/vcpkg) with `gtest` installed — see [TESTS_README.md](./TESTS_README.md)
 
 ---
 

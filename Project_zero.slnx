@@ -8,4 +8,5 @@
   <Project Path="My_algorithms/My_algorithms.vcxproj" Id="c3c6600a-61c3-484e-94e1-4cbaf4e48e1a" />
   <Project Path="Smart_ptr/Smart_ptr.vcxproj" Id="7e33e9fd-5c73-40c2-9d39-33a596f5e907" />
   <Project Path="Testing/Testing.vcxproj" Id="ad34c32b-e06e-459c-be7d-45731eeb747a" />
+  <Project Path="Tests/Tests.vcxproj" Id="850cdab3-faff-47d3-92b2-7594b591f99e" />
 </Solution>

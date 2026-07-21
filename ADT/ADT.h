@@ -4537,7 +4537,10 @@ public:
 		while (it != other.end()) {
 			auto next = std::next(it);
 
-			insert(other.extract(it));
+			Node_handle handle = other.extract(it);
+			auto [ins_it, inserted] = insert(std::move(handle));
+			if (!inserted)
+				other.insert(std::move(handle));
 			it = next;
 		}
 	}
@@ -5133,7 +5136,10 @@ public:
 		auto it = other.begin();
 		while (it != other.end()) {
 			auto next = std::next(it);
-			insert(other.extract(it));
+			Node_handle handle = other.extract(it);
+			auto [ins_it, inserted] = insert(std::move(handle));
+			if (!inserted)
+				other.insert(std::move(handle));
 			it = next;
 		}
 	}

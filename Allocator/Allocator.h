@@ -187,7 +187,7 @@ public:
 
 	template <typename U>
 	friend bool operator==(const Pool_allocator& first_allocator, const Pool_allocator<U>& second_allocator) noexcept {
-		return first_allocator.res_ == second_allocator.res_;
+		return first_allocator.res_ == second_allocator.resource();
 	}
 
 	template <typename U>
@@ -343,7 +343,7 @@ public:
 
 	template <typename U>
 	friend bool operator==(const Monotonic_allocator<T>& first_allocator, const Monotonic_allocator<U>& second_allocator) noexcept {
-		return first_allocator.res_ == static_cast<const void*>(second_allocator.res_);
+		return first_allocator.res_ == static_cast<const void*>(second_allocator.resource());
 	}
 
 	template <typename U>
@@ -460,7 +460,7 @@ public:
 
 	template <typename U>
 	friend bool operator==(const Stack_allocator<T, N>& first_allocator, const Stack_allocator<U, N>& second_allocator) noexcept {
-		return first_allocator.res_ == static_cast<const void*>(second_allocator.res_);
+		return first_allocator.res_ == static_cast<const void*>(second_allocator.resource());
 	}
 
 	template <typename U>
@@ -513,6 +513,8 @@ public:
 
 	Segregated_allocator select_on_container_copy_construction() const noexcept { return *this; }
 
+	Pool_resource* resource() const noexcept { return pool_alloc_.resource(); }
+
 
 	template <typename U>
 	struct rebind {
@@ -524,7 +526,7 @@ public:
 
 	template <typename U, size_t S>
 	friend bool operator==(const Segregated_allocator<T, SmallThreshold>& first_allocator, const Segregated_allocator<U, S>& second_allocator) noexcept {
-		return SmallThreshold == S && first_allocator.pool_alloc_ == second_allocator.pool_alloc_;
+		return SmallThreshold == S && first_allocator.pool_alloc_.resource() == second_allocator.resource();
 	}
 
 	template <typename U, size_t S>
@@ -610,7 +612,7 @@ public:
 
 	template <typename U, typename B>
 	friend bool operator==(const Debug_allocator<T, BaseAlloc>& first_allocator, const Debug_allocator<U, B>& second_allocator) noexcept {
-		return first_allocator.stats_ == second_allocator.stats_;
+		return &first_allocator.stats() == &second_allocator.stats();
 	}
 
 	template <typename U, typename B>
